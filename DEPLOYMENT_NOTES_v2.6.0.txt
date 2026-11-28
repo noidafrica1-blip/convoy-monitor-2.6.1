@@ -1,0 +1,47 @@
+CONVOY MONITOR 2.6.0 — NAVIGATION EXPANSION
+
+This build expands the left navigation into eight operational sections:
+1. Main Dashboard
+2. Create Convoy
+3. Convoy Monitoring
+4. Live GPS Tracking
+5. Fleet Management
+6. Fuel Management
+7. Fleet Performance
+8. Reports & Analytics
+
+Existing GPS ingestion, separation monitoring, convoy cards, milestone/geofence
+handling, fleet register, fuel imports, odometer records, tour-based performance,
+financial audit and Excel/PDF reporting are retained.
+
+Convoy creation/editing:
+- Convoys must contain 3–5 registered available trucks.
+- The lead/reference truck must be assigned to the convoy.
+- A truck already assigned to another active convoy cannot be selected.
+- Active convoy details can be edited from Create Convoy.
+- Convoy assignments remain locked after closure/offloading.
+
+DEPLOYMENT
+1. Replace the repository's convoy_monitor.py with this package's file.
+2. Keep requirements.txt, Procfile and the sample templates.
+3. Deploy/redeploy the Streamlit app using convoy_monitor.py as the entry point.
+4. Preserve the existing persistent database and Streamlit Secrets.
+5. Do not commit convoy_monitor.db, passwords, API tokens or GPS credentials.
+
+IMPORTANT
+The GPS map displays the latest positions received and stored by the app.
+CSV uploads are not continuous tracking. A provider API/feed still requires
+vendor documentation, credentials and an implemented adapter.
+
+The app uses SQLite by default. For hosted production use, configure persistent
+storage and backups, or migrate to PostgreSQL before multi-user scaling.
+
+\nTEST STATUS
+- Python syntax compilation: passed.
+- ZIP archive integrity: passed.
+- Automated page-path smoke test using a lightweight Streamlit UI stub: all
+  eight navigation branches executed without Python exceptions.
+- Full Streamlit AppTest/browser interaction: not run in the build environment.
+  Streamlit and pydeck are not preinstalled, and package installation could not
+  reach PyPI due to unavailable network/DNS. Complete this final test after
+  deployment or in an environment with the requirements installed.

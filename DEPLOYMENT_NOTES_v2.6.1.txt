@@ -1,0 +1,35 @@
+CONVOY MONITOR 2.6.1 — ETA BLACK & GOLD DASHBOARD UPDATE
+
+Branding
+- Added the supplied ETA logo to the application header and sidebar.
+- Applied a black, gold and charcoal corporate theme across the Streamlit interface.
+
+Convoy monitoring cards
+- One consolidated card is rendered for each active convoy.
+- Each card includes client, commodity, lead truck, assigned truck count and movement status.
+- Every assigned truck is shown inside the same card with registration, driver, trailer, truck details, distance from lead, speed, GPS age, last GPS timestamp and current GPS/rule status.
+- Removed the separate truck-by-truck expander/table from the convoy status cards.
+- Card classifications are NORMAL, WARNING and CRITICAL.
+  * NORMAL: no separation breach or GPS warning detected in the latest saved GPS records.
+  * WARNING: approaching the configured warning threshold, or missing/stale/time-invalid GPS data.
+  * CRITICAL: at least one truck exceeds the configured maximum separation from the lead truck.
+- Parked/stationary information remains visible as movement information and does not replace the three breach classifications.
+
+Navigation
+- Main Dashboard: fleet and convoy KPI overview.
+- Create Convoy: create and edit active convoy assignments.
+- Convoy Monitoring: active convoy controls and consolidated status cards.
+- Other existing GPS, fleet, fuel, performance and reporting sections retained.
+
+Deployment
+- Keep eta_logo.jpg in the same folder as convoy_monitor.py.
+- Install requirements with: pip install -r requirements.txt
+- Start with: streamlit run convoy_monitor.py
+- Do not delete convoy_monitor.db; it contains operational data.
+- GPS positions remain dependent on uploaded GPS records or a configured provider integration. CSV uploads are not continuous tracking.
+
+Validation performed
+- Python compilation passed.
+- ZIP integrity check passed.
+- Stub-based smoke checks passed for all eight navigation sections.
+- This is not a live browser/production integration test; verify the deployed app with operational data before use.

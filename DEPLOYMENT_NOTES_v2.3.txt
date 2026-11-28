@@ -1,0 +1,16 @@
+CONVOY MONITOR v2.3 — LIVE GPS MAP
+
+1. Replace the existing GitHub repository files with the contents of this ZIP.
+2. Ensure the deployment installs requirements.txt (pydeck is now listed explicitly).
+3. Deploy/redeploy the Streamlit application.
+4. Upload GPS CSV data in the sidebar, or configure your GPS provider integration.
+5. The dashboard map displays the latest saved GPS fix for each truck in an active convoy. Hover/select a marker for details.
+6. Convoy status cards are displayed immediately below the map.
+
+IMPORTANT GPS LIMITATION
+This version maps the latest GPS positions stored in the application database. Uploading a CSV does not create continuous live tracking. For continuous updates, connect the GPS tracking provider's API or an automatic data feed and implement the provider adapter using the vendor's official API documentation and credentials. Always check GPS timestamp/stale status before treating a marker as current.
+
+Validation performed for this package:
+- Python syntax compilation passed.
+- ZIP archive integrity checked after packaging.
+- pydeck is declared in requirements.txt. A full Streamlit runtime test was not performed in this environment because pydeck is not installed here.

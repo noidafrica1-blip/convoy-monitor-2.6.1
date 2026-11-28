@@ -1,0 +1,15 @@
+CONVOY MONITOR v2.4 — DEPLOYMENT NOTES
+
+Upload the contents of this ZIP to the GitHub repository used for CONVOY MONITOR, replacing the previous application files. Keep the same persistent database configuration and secrets as the existing deployment.
+
+Main navigation:
+- Convoy Dashboard: standing convoy cards and detailed truck status / rule checks.
+- Live GPS Tracking: separate GPS map view.
+- Operations & Reports: milestones, geofences, search and reports.
+
+The map shows the latest GPS positions stored in the app. To receive automatic near-real-time updates, configure the GPS provider integration using the provider's official API documentation and credentials. GPS CSV uploads are not continuous live tracking.
+
+Install dependencies from requirements.txt and launch with:
+streamlit run convoy_monitor.py
+
+Do not delete the persistent SQLite database during an update.
